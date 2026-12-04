@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-sage-50 font-sans text-sage-950 antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme("colors.sage.700");
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: theme("colors.sage.300");
+    color: theme("colors.sage.950");
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.18em] text-sage-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition duration-200 ease-out motion-reduce:transition-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-sage-700 text-white shadow-sm hover:-translate-y-0.5 hover:bg-sage-800 hover:shadow-card motion-reduce:hover:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn border border-sage-300 bg-white/60 text-sage-800 hover:-translate-y-0.5 hover:border-sage-500 hover:bg-white motion-reduce:hover:translate-y-0;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
