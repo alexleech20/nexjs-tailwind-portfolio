@@ -20,6 +20,7 @@ The form posts to `app/api/contact/route.ts`, which validates the input and curr
 ToDo:
 
 - Sort contact form.
+- Sort out hosting through netlify or other free services, figure out how to deploy to my domain.
 - Clean up browser console/ Next.js errors.
 - Tidy up file structure maybe, alittle messy currently.
 - I want to add a 'styleguide', display my reusable components there in a hidden URL.
